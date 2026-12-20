@@ -1,3 +1,6 @@
+
+
+
 //DYANAMIC METHOD DISPATCH ,INTERFACES,MULTIPLE INTERFACES,ABSTRACT CLASSES,IHGERITANCE,iheritance in interfaces
 
 //DYANAMIC METHOD DISPATCH 
@@ -422,7 +425,7 @@ class Employee implements  work,Salary{
         e1.dowork();
         System.out.println(e1.getSalary());
     }
-}*/
+}
 
 
 //INHERITANCE IN INTERFACES
@@ -453,3 +456,152 @@ public class Inheritance_Abstract{
         e1.drive();;
     }
 }
+
+
+//📱 Problem: Smartphone Management System
+// POLYMORPHSIMS
+
+interface calling{
+    public void makeCall();
+    public void callStatus();
+
+}interface camera{
+    public void takePhoto();
+    public void cameraStatus();
+}
+
+interface smartFeatures extends calling,camera{
+
+    abstract public void useAi();
+
+    private void securityCheck(){
+        System.out.println(" security checking");
+    }
+        default  public void secureMode(){
+            securityCheck();
+            System.out.println(" secure mode is on");
+        }
+
+}
+ class Smartphone implements smartFeatures{
+    private String brand;
+
+    public Smartphone(String brand){
+        this.brand=brand;
+    }
+    public String getBrand() {
+        return brand;
+    }
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+        public void takePhoto(){
+            System.out.println("  taking a snap");
+        }
+            public void callStatus(){
+                System.out.println(" calling status active");
+            }
+    public void makeCall(){
+        System.out.println(" calling tauqii ji.....");
+    }
+
+          public void cameraStatus(){
+            System.out.println(" camera staus active");
+          }
+      public void useAi(){
+        System.out.println(" using chatgpt as ai");
+      }
+      @Override
+public void secureMode(){
+    System.out.println ( brand + " : brand name and security checking with secure mode on");
+}
+
+ }public class Inheritance_Abstract {
+ 
+    public static void main(String[] args) {
+        
+        smartFeatures phone= new Smartphone(" motorola");
+
+        phone.secureMode();
+    
+
+        calling obj1=new Smartphone(" samsumg");
+        obj1.callStatus();
+        obj1.makeCall();
+
+        camera cam1=new Smartphone(" oneplus");
+        cam1.takePhoto();
+        cam1.cameraStatus();
+        
+
+        Smartphone allrounder1=new Smartphone(" iphone");
+        allrounder1.callStatus();
+        allrounder1.cameraStatus();
+        allrounder1.takePhoto();
+        allrounder1.makeCall();
+        allrounder1.secureMode();
+    }
+ }
+
+
+// PRACTICE SET 11 CODE WITH HARRY
+
+
+abstract class pen{
+    abstract void write();
+    abstract void refill();
+}
+
+class fountainPen extends pen{
+    public void write(){
+        System.out.println(" writing with pen");
+    }
+    public void refill(){
+        System.out.println(" refill the pen");
+    }
+     public void changeNib(){
+        System.out.println(" changing the nib of the pen");
+     }
+} public class Inheritance_Abstract {
+
+    public static void main(String[] args) {
+        fountainPen p1 =new fountainPen();
+        p1.write();
+        p1.refill();
+        p1.changeNib();
+    }
+}
+
+// Q3 BELOW
+
+class monkey{
+    public void jump(){
+        System.out.println(" monkey is jumping");
+    }
+    public void bite(){
+        System.out.println(" monkey bites");
+    }
+}
+
+interface basicAnimal {
+    void eat();
+    void sleep();
+}
+class human extends monkey implements basicAnimal{
+
+    void speak(){
+        System.out.println(" speaking....");
+    }
+
+     public void eat(){
+        System.out.println(" eating..");
+    }
+public void sleep(){
+    System.out.println(" sleeping....");
+}
+}public class Inheritance_Abstract{
+    public static void main(String[] args) {
+        monkey m1= new monkey();
+        m1.jump();
+    }
+}*/
